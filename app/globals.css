@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  @apply bg-bg text-text-primary font-body antialiased transition-colors duration-300;
+}
+
+html.light body {
+  @apply bg-bg-light text-text-primaryLight;
+}
+
+::selection {
+  @apply bg-accent-blue/30 text-text-primary;
+}
+
+*:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.container-page {
+  @apply mx-auto w-full max-w-6xl px-6 sm:px-8;
+}
+
+.label-tag {
+  @apply font-mono text-xs uppercase tracking-[0.2em] text-accent-blue;
+}
+
+.card-surface {
+  @apply bg-bg-surface border border-line rounded-card;
+}
+
+html.light .card-surface {
+  @apply bg-white border-line-light;
+}
+
+.grid-bg {
+  background-image: linear-gradient(rgba(249, 250, 251, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(249, 250, 251, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+html.light .grid-bg {
+  background-image: linear-gradient(rgba(11, 15, 25, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 15, 25, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.underline-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 0.3s ease;
+}
+
+.underline-link:hover {
+  background-size: 100% 1px;
+}
